@@ -8,6 +8,18 @@ This package contains the core URDF (Unified Robot Description Format), meshes, 
 *   **Gazebo Plugins**: Integrates `gazebo_ros2_control` and sensor plugins (LiDAR, Camera, IMU) via `urdf/gazebo_classic.xacro`.
 *   **Controllers**: Configures the joint state and velocity controllers in `config/robot_controller.yaml`.
 
+## Dependencies & Prerequisites
+
+Ensure the following ROS 2 packages are installed before building:
+```bash
+sudo apt update
+sudo apt install ros-humble-xacro \
+                 ros-humble-gazebo-ros2-control \
+                 ros-humble-joint-state-publisher-gui \
+                 ros-humble-robot-state-publisher \
+                 ros-humble-velocity-controllers
+```
+
 ## Build Instructions
 
 To build this package:
