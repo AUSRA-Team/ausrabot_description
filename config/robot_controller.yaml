@@ -11,12 +11,13 @@ controller_manager:
       type: velocity_controllers/JointGroupVelocityController
 
 # Configuration for the standard velocity controller
+# Uses default robot_name: ausrabot (prefixed joint names)
 joint_group_velocity_controller:
   ros__parameters:
     joints:
-      - joint_1
-      - joint_2
-      - joint_3
+      - ausrabot_joint_1
+      - ausrabot_joint_2
+      - ausrabot_joint_3
 
 omnidirectional_driver:
   ros__parameters:
@@ -27,10 +28,11 @@ omnidirectional_driver:
     robot_radius: 0.124     # Distance from center to wheel contact point
     wheel_radius: 0.0325   # Physical radius of the wheel
     
+    # Joint names with default robot_name prefix
     wheel_names: 
-      - joint_1
-      - joint_2
-      - joint_3
+      - ausrabot_joint_1
+      - ausrabot_joint_2
+      - ausrabot_joint_3
 
     # ----------------------------------------
     # Kinematic Geometry
@@ -47,3 +49,7 @@ omnidirectional_driver:
     roller_angle_deg: 0.0
 
     use_field_centric: false
+    
+    # Frame IDs (with default robot_name prefix)
+    odom_frame_id: ausrabot_odom
+    base_frame_id: ausrabot_robot_footprint

@@ -1,22 +1,26 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ausrabot">
 
+  <!-- Robot Name Parameter for Multi-Robot Support -->
+  <xacro:arg name="robot_name" default="ausrabot"/>
+  <xacro:property name="robot_name" value="$(arg robot_name)"/>
+
   <xacro:arg name="controller_config" default="$(find ausrabot_description)/config/robot_controller.yaml"/>
 
-  <xacro:include filename="$(find ausrabot_description)/urdf/robot_core.xacro" />
-  <xacro:include filename="$(find ausrabot_description)/urdf/sensors.xacro" />
-  <xacro:include filename="$(find ausrabot_description)/urdf/gazebo_classic.xacro" />
+  <xacro:include filename="$(find ausrabot_description)/urdf/robot_core.xacro"/>
+  <xacro:include filename="$(find ausrabot_description)/urdf/sensors.xacro"/>
+  <xacro:include filename="$(find ausrabot_description)/urdf/gazebo_classic.xacro"/>
 
-  <xacro:robot_core />
+  <xacro:robot_core robot_name="${robot_name}"/>
 
-  <link name="robot_footprint" />
-  <joint name="dummy_joint" type="fixed">
-      <parent link="robot_footprint"/>
-      <child link="base_link"/>
+  <link name="${robot_name}_robot_footprint"/>
+  <joint name="${robot_name}_dummy_joint" type="fixed">
+      <parent link="${robot_name}_robot_footprint"/>
+      <child link="${robot_name}_base_link"/>
       <origin xyz="0 0 0.0515" rpy="0 0 0"/>
   </joint>
 
-  <xacro:sensors />
-  <xacro:gazebo_classic controller_config="$(arg controller_config)" />
+  <xacro:sensors robot_name="${robot_name}"/>
+  <xacro:gazebo_classic robot_name="${robot_name}" controller_config="$(arg controller_config)"/>
 
 </robot>

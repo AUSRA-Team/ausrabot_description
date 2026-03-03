@@ -1,44 +1,51 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-  <xacro:macro name="gazebo_classic" params="controller_config">
+  <xacro:macro name="gazebo_classic" params="robot_name controller_config">
 
-    <ros2_control name="GazeboSystem" type="system">
+    <!-- ==================== ROS2 CONTROL ==================== -->
+    <ros2_control name="${robot_name}_GazeboSystem" type="system">
       <hardware>
         <plugin>gazebo_ros2_control/GazeboSystem</plugin>
       </hardware>
-      <joint name="joint_1">
+      <joint name="${robot_name}_joint_1">
         <command_interface name="velocity"/>
         <state_interface name="velocity"/>
         <state_interface name="position"/>
       </joint>
-      <joint name="joint_2">
+      <joint name="${robot_name}_joint_2">
         <command_interface name="velocity"/>
         <state_interface name="velocity"/>
         <state_interface name="position"/>
       </joint>
-      <joint name="joint_3">
+      <joint name="${robot_name}_joint_3">
         <command_interface name="velocity"/>
         <state_interface name="velocity"/>
         <state_interface name="position"/>
       </joint>
     </ros2_control>
 
+    <!-- ==================== GAZEBO ROS2 CONTROL PLUGIN ==================== -->
     <gazebo>
-      <plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
+      <plugin filename="libgazebo_ros2_control.so" name="${robot_name}_gazebo_ros2_control">
         <parameters>${controller_config}</parameters>
         <robot_param>robot_description</robot_param>
-        <robot_param_node>robot_state_publisher</robot_param_node>
+        <robot_param_node>/${robot_name}/robot_state_publisher</robot_param_node>
+        <ros>
+          <namespace>/${robot_name}</namespace>
+          <argument>__ns:=/${robot_name}</argument>
+        </ros>
       </plugin>
     </gazebo>
 
-    <gazebo reference="base_link">
+    <!-- ==================== MATERIAL PROPERTIES ==================== -->
+    <gazebo reference="${robot_name}_base_link">
       <material>Gazebo/White</material>
       <mu1>0.2</mu1>
       <mu2>0.2</mu2>
     </gazebo>
 
-    <gazebo reference="wheel_1">
+    <gazebo reference="${robot_name}_wheel_1">
       <material>Gazebo/DarkGrey</material>
       <mu1>1.0</mu1>
       <mu2>0.001</mu2>
@@ -48,7 +55,7 @@
       <minDepth>0.001</minDepth>
     </gazebo>
 
-    <gazebo reference="wheel_2">
+    <gazebo reference="${robot_name}_wheel_2">
       <material>Gazebo/DarkGrey</material>
       <mu1>1.0</mu1>
       <mu2>0.001</mu2>
@@ -58,7 +65,7 @@
       <minDepth>0.001</minDepth>
     </gazebo>
 
-    <gazebo reference="wheel_3">
+    <gazebo reference="${robot_name}_wheel_3">
       <material>Gazebo/DarkGrey</material>
       <mu1>1.0</mu1>
       <mu2>0.001</mu2>
@@ -68,19 +75,20 @@
       <minDepth>0.001</minDepth>
     </gazebo>
 
-    <gazebo reference="lidar">
+    <gazebo reference="${robot_name}_lidar">
       <material>Gazebo/White</material>
     </gazebo>
 
-    <gazebo reference="oak_camera">
+    <gazebo reference="${robot_name}_oak_camera">
       <material>Gazebo/DarkGrey</material>
     </gazebo>
 
-    <gazebo reference="lidar">
-      <sensor name="rplidar_a1" type="ray">
+    <!-- ==================== LIDAR SENSOR ==================== -->
+    <gazebo reference="${robot_name}_lidar">
+      <sensor name="${robot_name}_rplidar" type="ray">
         <pose>0 0 0 0 0 0</pose>
         <always_on>true</always_on>
-        <visualize>true</visualize>
+        <visualize>false</visualize>
         <update_rate>5.5</update_rate>
         <ray>
           <scan>
@@ -102,26 +110,31 @@
             <stddev>0.01</stddev>
           </noise>
         </ray>
-        <plugin name="gazebo_ros_lidar" filename="libgazebo_ros_ray_sensor.so">
+        <plugin name="${robot_name}_lidar_plugin" filename="libgazebo_ros_ray_sensor.so">
           <ros>
+            <namespace>/${robot_name}</namespace>
+            <argument>__ns:=/${robot_name}</argument>
             <remapping>~/out:=scan</remapping>
           </ros>
           <output_type>sensor_msgs/LaserScan</output_type>
-          <frame_name>lidar</frame_name>
+          <frame_name>${robot_name}_lidar</frame_name>
         </plugin>
       </sensor>
     </gazebo>
 
-    <gazebo reference="imu_link">
-      <sensor name="imu_sensor" type="imu">
+    <!-- ==================== IMU SENSOR ==================== -->
+    <gazebo reference="${robot_name}_imu_link">
+      <sensor name="${robot_name}_imu" type="imu">
         <always_on>true</always_on>
         <update_rate>100</update_rate>
         <visualize>true</visualize>
-        <plugin name="gazebo_ros_imu" filename="libgazebo_ros_imu_sensor.so">
+        <plugin name="${robot_name}_imu_plugin" filename="libgazebo_ros_imu_sensor.so">
           <ros>
+            <namespace>/${robot_name}</namespace>
+            <argument>__ns:=/${robot_name}</argument>
             <remapping>~/out:=imu</remapping>
           </ros>
-          <frame_name>imu_link</frame_name>
+          <frame_name>${robot_name}_imu_link</frame_name>
           <initial_orientation_as_reference>false</initial_orientation_as_reference>
         </plugin>
         <imu>
@@ -169,12 +182,13 @@
       </sensor>
     </gazebo>
 
-    <gazebo reference="camera_link">
-      <sensor name="oak_d_lite_camera" type="camera">
+    <!-- ==================== RGB CAMERA SENSOR ==================== -->
+    <gazebo reference="${robot_name}_camera_link">
+      <sensor name="${robot_name}_rgb_camera" type="camera">
         <always_on>true</always_on>
         <update_rate>30.0</update_rate>
         <visualize>false</visualize>
-        <camera name="oak_d_lite">
+        <camera name="${robot_name}_oak_rgb">
           <horizontal_fov>1.2043</horizontal_fov>
           <image>
             <width>640</width>
@@ -191,22 +205,26 @@
             <stddev>0.005</stddev>
           </noise>
         </camera>
-        <plugin name="gazebo_ros_camera" filename="libgazebo_ros_camera.so">
+        <plugin name="${robot_name}_rgb_camera_plugin" filename="libgazebo_ros_camera.so">
           <ros>
-            <remapping>~/image_raw:=camera/image_raw</remapping>
-            <remapping>~/camera_info:=camera/camera_info</remapping>
+            <namespace>/${robot_name}</namespace>
+            <argument>__ns:=/${robot_name}</argument>
+            <remapping>image_raw:=camera/image_raw</remapping>
+            <remapping>camera_info:=camera/camera_info</remapping>
           </ros>
-          <frame_name>camera_link_optical</frame_name>
+          <!-- camera_name removed to avoid extra sub-namespace -->
+          <frame_name>${robot_name}_camera_link_optical</frame_name>
         </plugin>
       </sensor>
     </gazebo>
 
-    <gazebo reference="camera_link">
-      <sensor name="oak_d_lite_depth" type="depth">
+    <!-- ==================== DEPTH CAMERA SENSOR ==================== -->
+    <gazebo reference="${robot_name}_camera_link">
+      <sensor name="${robot_name}_depth_camera" type="depth">
         <always_on>true</always_on>
         <update_rate>30.0</update_rate>
         <visualize>false</visualize>
-        <camera name="oak_d_lite_depth">
+        <camera name="${robot_name}_oak_depth">
           <horizontal_fov>1.2043</horizontal_fov>
           <image>
             <width>640</width>
@@ -223,13 +241,16 @@
             <stddev>0.005</stddev>
           </noise>
         </camera>
-        <plugin name="gazebo_ros_depth_camera" filename="libgazebo_ros_camera.so">
+        <plugin name="${robot_name}_depth_camera_plugin" filename="libgazebo_ros_camera.so">
           <ros>
-            <remapping>~/image_raw:=camera/depth/image_raw</remapping>
-            <remapping>~/camera_info:=camera/depth/camera_info</remapping>
-            <remapping>~/points:=camera/depth/points</remapping>
+            <namespace>/${robot_name}</namespace>
+            <argument>__ns:=/${robot_name}</argument>
+            <remapping>image_raw:=camera/depth/image_raw</remapping>
+            <remapping>camera_info:=camera/depth/camera_info</remapping>
+            <remapping>points:=camera/depth/points</remapping>
           </ros>
-          <frame_name>camera_link_optical</frame_name>
+          <!-- camera_name removed to avoid extra sub-namespace -->
+          <frame_name>${robot_name}_camera_link_optical</frame_name>
           <min_depth>0.1</min_depth>
           <max_depth>100.0</max_depth>
         </plugin>

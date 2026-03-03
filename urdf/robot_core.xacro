@@ -1,9 +1,9 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-  <xacro:macro name="robot_core">
+  <xacro:macro name="robot_core" params="robot_name">
 
-    <link name="base_link">
+    <link name="${robot_name}_base_link">
       <inertial>
         <origin xyz="-0.00177767886836495 -7.08145711406941E-05 0.0345244109350669" rpy="0 0 0" />
         <mass value="0.749591825708612" />
@@ -28,7 +28,7 @@
       </collision>
     </link>
 
-    <link name="wheel_1">
+    <link name="${robot_name}_wheel_1">
       <inertial>
         <origin xyz="1.0863E-06 -2.2552E-06 0.0075339" rpy="0 0 0" />
         <mass value="0.039266" />
@@ -53,14 +53,14 @@
       </collision>
     </link>
 
-    <joint name="joint_1" type="continuous">
+    <joint name="${robot_name}_joint_1" type="continuous">
       <origin xyz="0.12368 -0.00013859 -0.019" rpy="1.5708 0 1.5708" />
-      <parent link="base_link" />
-      <child link="wheel_1" />
+      <parent link="${robot_name}_base_link" />
+      <child link="${robot_name}_wheel_1" />
       <axis xyz="0 0 1" />
     </joint>
 
-    <link name="wheel_2">
+    <link name="${robot_name}_wheel_2">
       <inertial>
         <origin xyz="1.0862E-06 -2.255E-06 0.0075339" rpy="0 0 0" />
         <mass value="0.039266" />
@@ -85,14 +85,14 @@
       </collision>
     </link>
 
-    <joint name="joint_2" type="continuous">
+    <joint name="${robot_name}_joint_2" type="continuous">
       <origin xyz="-0.062025 0.10707 -0.019" rpy="1.5708 0 -2.618" />
-      <parent link="base_link" />
-      <child link="wheel_2" />
+      <parent link="${robot_name}_base_link" />
+      <child link="${robot_name}_wheel_2" />
       <axis xyz="0 0 1" />
     </joint>
 
-    <link name="wheel_3">
+    <link name="${robot_name}_wheel_3">
       <inertial>
         <origin xyz="1.0862E-06 -2.2551E-06 0.0075339" rpy="0 0 0" />
         <mass value="0.039266" />
@@ -117,10 +117,10 @@
       </collision>
     </link>
 
-    <joint name="joint_3" type="continuous">
+    <joint name="${robot_name}_joint_3" type="continuous">
       <origin xyz="-0.062024 -0.10735 -0.019" rpy="1.5708 0 -0.5236" />
-      <parent link="base_link" />
-      <child link="wheel_3" />
+      <parent link="${robot_name}_base_link" />
+      <child link="${robot_name}_wheel_3" />
       <axis xyz="0 0 1" />
     </joint>
 
