@@ -1,6 +1,7 @@
 # Ignore build output directories
 build/
 install/
+.vscode/
 
 # Ignore log files
 log/
