@@ -39,7 +39,7 @@ def generate_launch_description():
         executable='numpad_teleop',
         name='numpad_teleop',
         output='screen',
-        remappings=[('/cmd_vel', '/cmd_vel')] # Ensure it targets the right topic
+        remappings=[('cmd_vel', 'cmd_vel')] # Namespace-safe: relative topic
     )
 
     return LaunchDescription([
