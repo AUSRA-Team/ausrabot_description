@@ -1,14 +1,14 @@
-omnidirectional_driver:
+<robot_namespace>/omnidirectional_driver:
   ros__parameters:
     # --- Physical Robot Parameters ---
-    robot_radius: 0.124
+    robot_radius: 0.1544
     wheel_radius: 0.0325
     
     # IMPORTANT: These MUST match the names in your ESP32 .ino code
     wheel_names: 
-      - ausrabot_joint_1
-      - ausrabot_joint_2
-      - ausrabot_joint_3
+      - ausra_joint_1
+      - ausra_joint_2
+      - ausra_joint_3
 
     # --- Kinematic Geometry ---
     wheel_angles_deg: [270.0, 30.0, 150.0]
@@ -16,7 +16,7 @@ omnidirectional_driver:
     use_field_centric: false
     
     # --- Frame IDs ---
-    odom_frame_id: ausrabot_odom
-    base_frame_id: ausrabot_robot_footprint
-    publish_tf: true
+    odom_frame_id: <robot_namespace>_odom
+    base_frame_id: <robot_namespace>_robot_footprint
+    publish_tf: false
     use_sim_time: false

@@ -8,17 +8,17 @@
       <hardware>
         <plugin>gazebo_ros2_control/GazeboSystem</plugin>
       </hardware>
-      <joint name="${robot_name}_joint_1">
+      <joint name="ausra_joint_1">
         <command_interface name="velocity"/>
         <state_interface name="velocity"/>
         <state_interface name="position"/>
       </joint>
-      <joint name="${robot_name}_joint_2">
+      <joint name="ausra_joint_2">
         <command_interface name="velocity"/>
         <state_interface name="velocity"/>
         <state_interface name="position"/>
       </joint>
-      <joint name="${robot_name}_joint_3">
+      <joint name="ausra_joint_3">
         <command_interface name="velocity"/>
         <state_interface name="velocity"/>
         <state_interface name="position"/>
