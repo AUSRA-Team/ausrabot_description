@@ -1,7 +1,7 @@
 <robot_namespace>/omnidirectional_driver:
   ros__parameters:
     # --- Physical Robot Parameters ---
-    robot_radius: 0.1544
+    robot_radius: 0.124
     wheel_radius: 0.0325
     
     # IMPORTANT: These MUST match the names in your ESP32 .ino code
@@ -20,3 +20,16 @@
     base_frame_id: <robot_namespace>_robot_footprint
     publish_tf: false
     use_sim_time: false
+
+    encoder_ppr: 1997
+
+    acceleration_limit: 1.0
+    covariance_scale_xy: 0.0
+    covariance_scale_yaw: 0.0
+    covariance_scale_velxy: 0.0
+    covariance_scale_velyaw: 0.0
+
+    covariance_offset_xy: 0.03
+    covariance_offset_yaw: 0.2
+    covariance_offset_velxy: 0.0000001
+    covariance_offset_velyaw: 0.025

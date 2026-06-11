@@ -103,7 +103,8 @@
     <joint name="${robot_name}_imu_joint" type="fixed">
       <parent link="${robot_name}_base_link"/>
       <child link="${robot_name}_imu_link"/>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <!-- x: 0.12 is 3cm behind front. y: 0.0 and z: 0.2 is 20cm from the bottom -->
+      <origin xyz="0.12 0.0 0.2" rpy="0 0 ${-pi/2}"/>
     </joint>
 
   </xacro:macro>

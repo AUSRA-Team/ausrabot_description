@@ -1,6 +1,6 @@
 controller_manager:
   ros__parameters:
-    update_rate: 20  # Hz
+    update_rate: 100  # Hz
     use_sim_time: true
 
     joint_state_broadcaster:
@@ -15,9 +15,9 @@ controller_manager:
 joint_group_velocity_controller:
   ros__parameters:
     joints:
-      - ausrabot_joint_1
-      - ausrabot_joint_2
-      - ausrabot_joint_3
+      - ausra_joint_1
+      - ausra_joint_2
+      - ausra_joint_3
 
 omnidirectional_driver:
   ros__parameters:
@@ -30,9 +30,9 @@ omnidirectional_driver:
     
     # Joint names with default robot_name prefix
     wheel_names: 
-      - ausrabot_joint_1
-      - ausrabot_joint_2
-      - ausrabot_joint_3
+      - ausra_joint_1
+      - ausra_joint_2
+      - ausra_joint_3
 
     # ----------------------------------------
     # Kinematic Geometry
@@ -51,5 +51,5 @@ omnidirectional_driver:
     use_field_centric: false
     
     # Frame IDs (with default robot_name prefix)
-    odom_frame_id: ausrabot_odom
-    base_frame_id: ausrabot_robot_footprint
+    odom_frame_id: <robot_namespace>_odom
+    base_frame_id: <robot_namespace>_robot_footprint
